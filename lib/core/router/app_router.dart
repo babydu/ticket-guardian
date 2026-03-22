@@ -6,6 +6,7 @@ import '../../features/search/search_page.dart';
 import '../../features/profile/profile_page.dart';
 import '../../features/ticket/ticket_detail_page.dart';
 import '../../features/ticket/ticket_edit_page.dart';
+import '../../features/image_edit/image_edit_page.dart';
 import '../../features/tag/tag_manage_page.dart';
 import '../../features/collection/collection_manage_page.dart';
 import '../../features/trash/trash_page.dart';
@@ -113,6 +114,18 @@ final appRouter = GoRouter(
       path: AppRoutes.help,
       name: 'help',
       builder: (context, state) => const HelpFeedbackPage(),
+    ),
+    GoRoute(
+      path: '/image-edit',
+      name: 'imageEdit',
+      builder: (context, state) {
+        final extra = state.extra as Map<String, dynamic>;
+        return ImageEditPage(
+          imagePath: extra['imagePath'] as String,
+          ticketId: extra['ticketId'] as String,
+          imageId: extra['imageId'] as String,
+        );
+      },
     ),
   ],
   errorBuilder: (context, state) => Scaffold(

@@ -1,12 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/database/database_helper.dart';
-import '../../data/repositories/user_repository.dart';
-import '../../data/repositories/ticket_repository.dart';
-import '../../data/repositories/image_repository.dart';
-import '../../data/repositories/tag_repository.dart';
-import '../../data/repositories/collection_repository.dart';
-import '../../data/services/auth_service.dart';
-import '../../data/services/member_service.dart';
+import '../data/database/database_helper.dart';
+import '../data/repositories/user_repository.dart';
+import '../data/repositories/ticket_repository.dart';
+import '../data/repositories/image_repository.dart';
+import '../data/repositories/tag_repository.dart';
+import '../data/repositories/collection_repository.dart';
+import '../data/services/auth_service.dart';
+import '../data/services/member_service.dart';
+import '../data/services/ocr_service.dart';
+import '../data/services/mock_ocr_service.dart';
+import '../data/services/image_service.dart';
 
 final databaseHelperProvider = Provider<DatabaseHelper>((ref) {
   return DatabaseHelper();
@@ -44,4 +47,12 @@ final authServiceProvider = Provider<AuthService>((ref) {
 
 final memberServiceProvider = Provider<MemberService>((ref) {
   return MemberService();
+});
+
+final ocrServiceProvider = Provider<OCRService>((ref) {
+  return MockOCRService();
+});
+
+final imageServiceProvider = Provider<ImageService>((ref) {
+  return ImageServiceImpl();
 });
