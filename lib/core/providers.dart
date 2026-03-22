@@ -5,11 +5,14 @@ import '../data/repositories/ticket_repository.dart';
 import '../data/repositories/image_repository.dart';
 import '../data/repositories/tag_repository.dart';
 import '../data/repositories/collection_repository.dart';
+import '../data/repositories/trash_repository.dart';
 import '../data/services/auth_service.dart';
 import '../data/services/member_service.dart';
 import '../data/services/ocr_service.dart';
 import '../data/services/mock_ocr_service.dart';
 import '../data/services/image_service.dart';
+import '../data/services/backup_service.dart';
+import '../data/services/backup_service_impl.dart';
 
 final databaseHelperProvider = Provider<DatabaseHelper>((ref) {
   return DatabaseHelper();
@@ -40,6 +43,11 @@ final collectionRepositoryProvider = Provider<CollectionRepository>((ref) {
   return CollectionRepository(dbHelper);
 });
 
+final trashRepositoryProvider = Provider<TrashRepository>((ref) {
+  final dbHelper = ref.watch(databaseHelperProvider);
+  return TrashRepository(dbHelper);
+});
+
 final authServiceProvider = Provider<AuthService>((ref) {
   final userRepo = ref.watch(userRepositoryProvider);
   return AuthService(userRepo);
@@ -55,4 +63,8 @@ final ocrServiceProvider = Provider<OCRService>((ref) {
 
 final imageServiceProvider = Provider<ImageService>((ref) {
   return ImageServiceImpl();
+});
+
+final backupServiceProvider = Provider<BackupService>((ref) {
+  return BackupServiceImpl();
 });
