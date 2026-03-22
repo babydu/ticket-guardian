@@ -13,6 +13,8 @@ import '../data/services/mock_ocr_service.dart';
 import '../data/services/image_service.dart';
 import '../data/services/backup_service.dart';
 import '../data/services/backup_service_impl.dart';
+import '../data/services/privacy_box_service.dart';
+import '../data/services/theme_skin_service.dart';
 
 final databaseHelperProvider = Provider<DatabaseHelper>((ref) {
   return DatabaseHelper();
@@ -67,4 +69,12 @@ final imageServiceProvider = Provider<ImageService>((ref) {
 
 final backupServiceProvider = Provider<BackupService>((ref) {
   return BackupServiceImpl();
+});
+
+final privacyBoxServiceProvider = Provider<PrivacyBoxService>((ref) {
+  return PrivacyBoxServiceImpl();
+});
+
+final themeSkinServiceProvider = Provider<ThemeSkinService>((ref) {
+  return ThemeSkinService();
 });

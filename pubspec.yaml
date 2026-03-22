@@ -46,6 +46,9 @@ dependencies:
   
   # 设备信息
   device_info_plus: ^11.3.3
+  
+  # 加密
+  crypto: ^3.0.6
 
 dev_dependencies:
   flutter_test:
