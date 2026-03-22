@@ -1,0 +1,61 @@
+name: ticket_keeper
+description: "票夹管家 - 个人票据收藏 App"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  
+  # 状态管理
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+  
+  # 路由管理
+  go_router: ^14.8.1
+  
+  # 本地数据库
+  sqflite: ^2.4.2
+  path: ^1.9.1
+  
+  # 文件路径
+  path_provider: ^2.1.5
+  
+  # 媒体选择
+  image_picker: ^1.1.2
+  
+  # 图片缓存
+  cached_network_image: ^3.4.1
+  
+  # 国际化
+  intl: ^0.20.2
+  
+  # UUID 生成
+  uuid: ^4.5.1
+  
+  # 权限处理
+  permission_handler: ^11.4.0
+  
+  # 分享功能
+  share_plus: ^10.1.4
+  
+  # 设备信息
+  device_info_plus: ^11.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  riverpod_generator: ^2.6.4
+  build_runner: ^2.4.15
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/

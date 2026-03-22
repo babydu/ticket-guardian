@@ -1,0 +1,47 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../data/database/database_helper.dart';
+import '../../data/repositories/user_repository.dart';
+import '../../data/repositories/ticket_repository.dart';
+import '../../data/repositories/image_repository.dart';
+import '../../data/repositories/tag_repository.dart';
+import '../../data/repositories/collection_repository.dart';
+import '../../data/services/auth_service.dart';
+import '../../data/services/member_service.dart';
+
+final databaseHelperProvider = Provider<DatabaseHelper>((ref) {
+  return DatabaseHelper();
+});
+
+final userRepositoryProvider = Provider<UserRepository>((ref) {
+  final dbHelper = ref.watch(databaseHelperProvider);
+  return UserRepository(dbHelper);
+});
+
+final ticketRepositoryProvider = Provider<TicketRepository>((ref) {
+  final dbHelper = ref.watch(databaseHelperProvider);
+  return TicketRepository(dbHelper);
+});
+
+final imageRepositoryProvider = Provider<ImageRepository>((ref) {
+  final dbHelper = ref.watch(databaseHelperProvider);
+  return ImageRepository(dbHelper);
+});
+
+final tagRepositoryProvider = Provider<TagRepository>((ref) {
+  final dbHelper = ref.watch(databaseHelperProvider);
+  return TagRepository(dbHelper);
+});
+
+final collectionRepositoryProvider = Provider<CollectionRepository>((ref) {
+  final dbHelper = ref.watch(databaseHelperProvider);
+  return CollectionRepository(dbHelper);
+});
+
+final authServiceProvider = Provider<AuthService>((ref) {
+  final userRepo = ref.watch(userRepositoryProvider);
+  return AuthService(userRepo);
+});
+
+final memberServiceProvider = Provider<MemberService>((ref) {
+  return MemberService();
+});
